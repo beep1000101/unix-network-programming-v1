@@ -26,6 +26,7 @@ the book, written in C.
 
 | Directory | Topic |
 |---|---|
+| [`00_networking_intro/`](00_networking_intro/) | Conceptual background (no code) |
 | [`01_sockets_basics/`](01_sockets_basics/) | Socket API fundamentals |
 | [`02_tcp_client/`](02_tcp_client/) | TCP client patterns |
 | [`03_tcp_server/`](03_tcp_server/) | TCP server patterns |
