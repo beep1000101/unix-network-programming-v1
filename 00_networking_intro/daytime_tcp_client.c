@@ -1,6 +1,18 @@
 #include "unp.h"
 
 
+static void dump_bytes(const char *label, const void *data, size_t len)
+{
+    const unsigned char *bytes = data;
+    size_t index;
+
+    printf("[debug] %s (%zu bytes):", label, len);
+    for (index = 0; index < len; index++)
+        printf(" %02x", bytes[index]);
+    printf("\n");
+}
+
+
 int main(int argc, char **argv){
     int sockfd, n, pton_ret;
     char recvline[MAXLINE + 1];
@@ -18,7 +30,10 @@ int main(int argc, char **argv){
         err_sys("socket error");
     printf("[debug] socket() -> fd=%d, family=AF_INET, type=SOCK_STREAM (TCP)\n", sockfd);
 
+    dump_bytes("servaddr before bzero", &servaddr, sizeof(servaddr));
+
     bzero(&servaddr, sizeof(servaddr));
+    dump_bytes("servaddr after bzero", &servaddr, sizeof(servaddr));
     printf("[debug] bzero(servaddr): zeroed %zu bytes\n", sizeof(servaddr));
 
     servaddr.sin_family = AF_INET;
